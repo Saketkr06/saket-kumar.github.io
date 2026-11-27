@@ -60,6 +60,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Spotlight glow that follows the cursor on cards
+  document.querySelectorAll(".project-card, .contact-card, .skill-group").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
   // Smooth scrolling for anchor links
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
